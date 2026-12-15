@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -19,7 +20,7 @@ Panel {
   property bool clearOnExit: setting("clearOnExit", false) === true
   property string barIcon: String(setting("icon", "󰏫")).trim() || "󰏫"
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -162,7 +163,7 @@ Panel {
               height: Style.space(32)
               width: (parent.width - Style.space(8)) / 2
               radius: Style.cornerRadius
-              color: overlay.active ? Color.urgent : Color.accent
+              color: overlay.active ? Commons.Color.urgent : Commons.Color.accent
 
               MouseArea {
                 anchors.fill: parent
@@ -278,7 +279,7 @@ Panel {
                 height: Style.space(30)
                 radius: Style.cornerRadius
                 color: root.currentWidth === modelData.value
-                  ? Color.accent
+                  ? Commons.Color.accent
                   : Qt.rgba(1, 1, 1, 0.08)
                 border.color: root.currentWidth === modelData.value
                   ? "white"
